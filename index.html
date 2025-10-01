@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Asistencia</title>
+    <style>
+        * {
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%; 
+            width: 100%; 
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #264653;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0; 
+            box-shadow: none; 
+            width: 100% !important;
+            max-width: none; 
+            text-align: center;
+            min-height: 100%;
+            box-sizing: border-box;
+            margin: 0; 
+        }
+
+        @media (min-width: 600px) {
+            .container {
+                width: 400px !important; 
+                padding: 2rem !important; 
+                border-radius: 15px; 
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); 
+                min-height: auto; 
+                margin: auto;
+            }
+        }
+        
+        .nombreInput, .btn, .horasTrabajadasInput {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .nombreInput, .horasTrabajadasInput {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            font-size: 16px;
+        }
+
+        .btn:active {
+            transform: translateY(2px) !important;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .mensaje {
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .mensaje.exito {
+            background-color: #e6ffe6;
+            color: #1e7e34;
+            border: 1px solid #c3e6cb;
+        }
+
+        .mensaje.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .mensaje.alerta {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            box-shadow: 0 5px 0 #1e7e34;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            box-shadow: 0 5px 0 #bd2130;
+        }
+        
+        .titulo-principal {
+            color: #2a9d8f;
+            margin-bottom: 0.5rem;
+            margin-top: 0; 
+            font-size: 2rem;
+        }
+
+        .subtitulo {
+            color: #dc3545;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .timer-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .registro-cargando {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .logo {
+            width: 100px;
+            height: auto;
+            margin-bottom: 0; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="https://i.ibb.co/Fkv3mVQp/ESCUDO-sin-fondo.png" alt="Escudo Aldea de Sueños" class="logo">
+    
+    <h1 class="titulo-principal">Aldea de Sueños</h1>
+    <h2 class="subtitulo">Registro de Asistencia</h2>
+
+    <p>Selecciona tu Nombre para Registrar</p>
+    <select id="nombreSelect" class="nombreInput">
+        <option value="" disabled selected>-- ¿Quién eres? --</option>
+        <option value="Luisa Fernanda Álvarez Julio">Luisa Fernanda Álvarez Julio</option>
+        <option value="Laura Daniela Arévalo Pantoja">Laura Daniela Arévalo Pantoja</option>
+        <option value="Johana Paola Benavides Cuasquén">Johana Paola Benavides Cuasquén</option>
+        <option value="Rosa Amelia Benavides Goyes">Rosa Amelia Benavides Goyes</option>
+        <option value="Denis Alejandra Flórez Pulsara">Denis Alejandra Flórez Pulsara</option>
+        <option value="Érica Andrea Fuertes Ortega">Érica Andrea Fuertes Ortega</option>
+        <option value="María José Jiménez Betancourt">María José Jiménez Betancourt</option>
+        <option value="Charito Lizzetth Riascos Rosero">Charito Lizzetth Riascos Rosero</option>
+        <option value="Yennith Paola Caicedo Yela">Yennith Paola Caicedo Yela</option>
+        <option value="Angie Tatiana Vallejo Cuastumal">Angie Tatiana Vallejo Cuastumal</option>
+        <option value="Cristina Flórez">Cristina Flórez</option>
+    </select>
+
+    <p id="horasLabel" style="display:none;">Horas Trabajadas (Salida)</p>
+    <select id="horasTrabajadasSelect" class="horasTrabajadasInput" style="display:none;">
+        <option value="" disabled selected>-- Selecciona Horas --</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+    </select>
+
+    <button id="btnEntrada" class="btn btn-success" onclick="registrar('Entrada')">
+        Registrar ENTRADA
+    </button>
+    
+    <button id="btnSalida" class="btn btn-danger" onclick="registrar('Salida')">
+        Registrar SALIDA
+    </button>
+
+    <div id="loadingMessage" style="display:none;" class="registro-cargando">
+        Registrando...
+    </div>
+
+    <div id="resultado" class="mensaje" style="display:none;"></div>
+    
+    <div id="timerDisplay" class="timer-info">
+        Esta página se cerrará en <span id="segundosRestantes">60</span> segundos.
+    </div>
+</div>
+
+<script>
+    // ⚠️ IMPORTANTE: Reemplaza esta URL con la URL de tu Apps Script después de desplegarlo
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4Saic1bAtxzTNPazTmzit-lv-Py73pEqc_UctLTcPR6VjW2r2v3_XZAE8s572jpI/exec';
+    
+    const nombreSelect = document.getElementById('nombreSelect');
+    const horasLabel = document.getElementById('horasLabel');
+    const horasTrabajadasSelect = document.getElementById('horasTrabajadasSelect');
+    const resultadoDiv = document.getElementById('resultado');
+    const loadingMessage = document.getElementById('loadingMessage');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const segundosRestantesSpan = document.getElementById('segundosRestantes');
+    
+    const LAURA_NAME = 'Laura Daniela Arévalo Pantoja'; 
+
+    let timer;
+    const TIEMPO_LIMITE = 60;
+    let segundosRestantes = TIEMPO_LIMITE;
+
+    function cerrarVentana() {
+        clearTimeout(timer);
+        if (window.opener) {
+            window.close();
+        } else {
+            document.getElementById('btnEntrada').style.display = 'none';
+            document.getElementById('btnSalida').style.display = 'none';
+            document.getElementById('nombreSelect').style.display = 'none';
+            horasLabel.style.display = 'none';
+            horasTrabajadasSelect.style.display = 'none';
+            document.querySelector('.subtitulo').textContent = '¡Registro Completo!';
+            timerDisplay.innerHTML = '<p style="color:#28a745;">Puedes cerrar esta pestaña.</p>';
+        }
+    }
+
+    function iniciarTemporizador() {
+        segundosRestantesSpan.textContent = segundosRestantes;
+        
+        if (segundosRestantes <= 0) {
+            mostrarMensaje('⚠️ Tiempo de inactividad agotado. Cerrando...', 'alerta');
+            setTimeout(cerrarVentana, 1000);
+            return;
+        }
+
+        segundosRestantes--;
+        timer = setTimeout(iniciarTemporizador, 1000);
+    }
+    
+    window.onload = iniciarTemporizador;
+
+    nombreSelect.addEventListener('change', function() {
+        clearTimeout(timer);
+        segundosRestantes = TIEMPO_LIMITE;
+        iniciarTemporizador();
+
+        if (nombreSelect.value === LAURA_NAME) {
+            horasLabel.style.display = 'block';
+            horasTrabajadasSelect.style.display = 'block';
+        } else {
+            horasLabel.style.display = 'none';
+            horasTrabajadasSelect.style.display = 'none';
+        }
+        resultadoDiv.style.display = 'none';
+    });
+
+    async function registrar(tipo) {
+        const nombre = nombreSelect.value;
+        const horasTrabajadas = (nombre === LAURA_NAME && tipo === 'Salida') ? horasTrabajadasSelect.value : '';
+
+        if (!nombre) {
+            mostrarMensaje('❌ Por favor, selecciona tu nombre.', 'error');
+            return;
+        }
+
+        if (tipo === 'Salida' && nombre === LAURA_NAME && !horasTrabajadasSelect.value) {
+            mostrarMensaje('❌ Por favor, selecciona las horas trabajadas.', 'error');
+            return;
+        }
+        
+        loadingMessage.style.display = 'block';
+        resultadoDiv.style.display = 'none';
+        
+        try {
+            const response = await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    nombre: nombre,
+                    tipo: tipo,
+                    horasTrabajadas: horasTrabajadas
+                })
+            });
+
+            const data = await response.json();
+            
+            if (data.success) {
+                manejarRespuesta(data.mensaje);
+            } else {
+                manejarError(new Error(data.mensaje));
+            }
+            
+        } catch (error) {
+            manejarError(error);
+        }
+    }
+
+    function manejarRespuesta(mensaje) {
+        loadingMessage.style.display = 'none';
+        mostrarMensaje(mensaje, (mensaje.startsWith('✅') ? 'exito' : (mensaje.startsWith('⚠️') ? 'alerta' : 'error')));
+        
+        if (mensaje.startsWith('✅') || mensaje.startsWith('⚠️')) {
+            clearTimeout(timer);
+            segundosRestantesSpan.textContent = 'Cerrando...';
+            setTimeout(cerrarVentana, 3000); 
+        } else {
+            clearTimeout(timer);
+            segundosRestantes = TIEMPO_LIMITE; 
+            iniciarTemporizador();
+        }
+    }
+
+    function manejarError(error) {
+        loadingMessage.style.display = 'none';
+        mostrarMensaje('❌ ERROR CRÍTICO DEL SERVIDOR: No se pudo completar la operación. Mensaje: ' + error.message, 'error');
+        
+        clearTimeout(timer);
+        segundosRestantes = TIEMPO_LIMITE; 
+        iniciarTemporizador();
+    }
+
+    function mostrarMensaje(texto, tipo) {
+        resultadoDiv.className = 'mensaje ' + tipo;
+        resultadoDiv.textContent = texto;
+        resultadoDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
