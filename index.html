@@ -1,353 +1,552 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <base target="_top">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Asistencia</title>
+    <title>Manual de Registro de Asistencia</title>
     <style>
-        * {
-            -webkit-box-sizing: border-box;
-            -moz-box-sizing: border-box;
-            box-sizing: border-box;
+        @page {
+            size: A4;
+            margin: 2cm;
         }
-
-        html, body {
-            height: 100%; 
-            width: 100%; 
+        
+        * {
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
-        }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #264653;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            background-color: white;
-            padding: 1.5rem;
-            border-radius: 0; 
-            box-shadow: none; 
-            width: 100% !important;
-            max-width: none; 
-            text-align: center;
-            min-height: 100%;
             box-sizing: border-box;
-            margin: 0; 
-        }
-
-        @media (min-width: 600px) {
-            .container {
-                width: 400px !important; 
-                padding: 2rem !important; 
-                border-radius: 15px; 
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); 
-                min-height: auto; 
-                margin: auto;
-            }
         }
         
-        .nombreInput, .btn, .horasTrabajadasInput {
-            display: block;
-            width: 100%;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            font-family: 'Arial', sans-serif;
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            padding: 40px;
+            max-width: 210mm;
+            margin: 0 auto;
+        }
+        
+        .header {
             text-align: center;
-            cursor: pointer;
-            transition: background-color 0.2s, transform 0.1s;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #14b8a6;
         }
-
-        .nombreInput, .horasTrabajadasInput {
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-            font-size: 16px;
-        }
-
-        .btn:active {
-            transform: translateY(2px) !important;
-            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3) !important;
-        }
-
-        .mensaje {
-            padding: 1rem;
-            margin-top: 1rem;
-            border-radius: 10px;
-            text-align: center;
-            font-size: 1.1rem;
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
             font-weight: bold;
         }
-
-        .mensaje.exito {
-            background-color: #e6ffe6;
-            color: #1e7e34;
-            border: 1px solid #c3e6cb;
-        }
-
-        .mensaje.error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-
-        .mensaje.alerta {
-            background-color: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffeeba;
-        }
-
-        .btn-success {
-            background-color: #28a745;
-            color: white;
-            border: none;
-            box-shadow: 0 5px 0 #1e7e34;
-        }
-
-        .btn-danger {
-            background-color: #dc3545;
-            color: white;
-            border: none;
-            box-shadow: 0 5px 0 #bd2130;
+        
+        h1 {
+            color: #14b8a6;
+            font-size: 28px;
+            margin-bottom: 5px;
         }
         
-        .titulo-principal {
-            color: #2a9d8f;
-            margin-bottom: 0.5rem;
-            margin-top: 0; 
-            font-size: 2rem;
+        h2 {
+            color: #0d9488;
+            font-size: 22px;
+            margin-bottom: 5px;
         }
-
-        .subtitulo {
-            color: #dc3545;
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
         }
-
-        .timer-info {
-            margin-top: 1rem;
-            font-size: 0.9rem;
-            color: #6c757d;
+        
+        .intro-box {
+            background: #f0fdfa;
+            border-left: 4px solid #14b8a6;
+            padding: 15px;
+            margin: 25px 0;
+            border-radius: 4px;
         }
-
-        .registro-cargando {
-            background-color: #007bff;
+        
+        .intro-box h3 {
+            color: #0d9488;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .section {
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            color: #0d9488;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .step-number {
+            background: #14b8a6;
             color: white;
-            padding: 1rem;
-            border-radius: 10px;
-            margin-top: 1rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
         }
-
-        .logo {
-            width: 100px;
-            height: auto;
-            margin-bottom: 0; 
+        
+        .step h4 {
+            color: #1f2937;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .step p {
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+        
+        .step ul {
+            margin-left: 20px;
+            color: #4b5563;
+        }
+        
+        .step li {
+            margin-bottom: 5px;
+        }
+        
+        .button-example {
+            background: white;
+            border: 1px solid #d1d5db;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-align: center;
+            color: #6b7280;
+            font-style: italic;
+            margin: 10px 0;
+        }
+        
+        .buttons-container {
+            margin: 15px 0;
+        }
+        
+        .btn-demo {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 5px 10px 5px 0;
+        }
+        
+        .btn-entrada {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-salida {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .alert-box {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .alert-box strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .note {
+            background: #fef3c7;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .special-section {
+            background: #faf5ff;
+            border: 2px solid #a855f7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            page-break-inside: avoid;
+        }
+        
+        .special-section h3 {
+            color: #7c3aed;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .special-box {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .special-box strong {
+            color: #1f2937;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .select-example {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            margin: 8px 0;
+        }
+        
+        .tips-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+        
+        .tips-box h3 {
+            color: #1e40af;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .tips-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tips-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #1e40af;
+        }
+        
+        .tips-box li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .problem-section {
+            margin: 20px 0;
+        }
+        
+        .problem-section h4 {
+            color: #1f2937;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .problem-section ul {
+            margin-left: 20px;
+            color: #4b5563;
+        }
+        
+        .support-box {
+            background: #dcfce7;
+            border: 2px solid #22c55e;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 25px 0;
+        }
+        
+        .support-box h3 {
+            color: #15803d;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .support-box p {
+            color: #166534;
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+            margin-top: 40px;
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 25px 0;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            .step, .special-section {
+                page-break-inside: avoid;
+            }
         }
     </style>
 </head>
 <body>
-
-<div class="container">
-    <img src="https://i.ibb.co/Fkv3mVQp/ESCUDO-sin-fondo.png" alt="Escudo Aldea de Sueños" class="logo">
-    
-    <h1 class="titulo-principal">Aldea de Sueños</h1>
-    <h2 class="subtitulo">Registro de Asistencia</h2>
-
-    <p>Selecciona tu Nombre para Registrar</p>
-    <select id="nombreSelect" class="nombreInput">
-        <option value="" disabled selected>-- ¿Quién eres? --</option>
-        <option value="Luisa Fernanda Álvarez Julio">Luisa Fernanda Álvarez Julio</option>
-        <option value="Laura Daniela Arévalo Pantoja">Laura Daniela Arévalo Pantoja</option>
-        <option value="Johana Paola Benavides Cuasquén">Johana Paola Benavides Cuasquén</option>
-        <option value="Rosa Amelia Benavides Goyes">Rosa Amelia Benavides Goyes</option>
-        <option value="Denis Alejandra Flórez Pulsara">Denis Alejandra Flórez Pulsara</option>
-        <option value="Érica Andrea Fuertes Ortega">Érica Andrea Fuertes Ortega</option>
-        <option value="María José Jiménez Betancourt">María José Jiménez Betancourt</option>
-        <option value="Charito Lizzetth Riascos Rosero">Charito Lizzetth Riascos Rosero</option>
-        <option value="Yennith Paola Caicedo Yela">Yennith Paola Caicedo Yela</option>
-        <option value="Angie Tatiana Vallejo Cuastumal">Angie Tatiana Vallejo Cuastumal</option>
-        <option value="Cristina Flórez">Cristina Flórez</option>
-    </select>
-
-    <p id="horasLabel" style="display:none;">Horas Trabajadas (Salida)</p>
-    <select id="horasTrabajadasSelect" class="horasTrabajadasInput" style="display:none;">
-        <option value="" disabled selected>-- Selecciona Horas --</option>
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-        <option value="6">6</option>
-        <option value="7">7</option>
-        <option value="8">8</option>
-        <option value="9">9</option>
-        <option value="10">10</option>
-    </select>
-
-    <button id="btnEntrada" class="btn btn-success" onclick="registrar('Entrada')">
-        Registrar ENTRADA
-    </button>
-    
-    <button id="btnSalida" class="btn btn-danger" onclick="registrar('Salida')">
-        Registrar SALIDA
-    </button>
-
-    <div id="loadingMessage" style="display:none;" class="registro-cargando">
-        Registrando...
+    <div class="header">
+        <div class="logo">AS</div>
+        <h1>MANUAL DE USUARIO</h1>
+        <h2>Sistema de Registro de Asistencia</h2>
+        <p class="subtitle">Aldea de Sueños</p>
     </div>
-
-    <div id="resultado" class="mensaje" style="display:none;"></div>
     
-    <div id="timerDisplay" class="timer-info">
-        Esta página se cerrará en <span id="segundosRestantes">60</span> segundos.
+    <div class="intro-box">
+        <h3>📋 ¿Qué es este sistema?</h3>
+        <p>Este es un sistema web de registro de asistencia que permite a los empleados registrar sus entradas y salidas mediante códigos QR. El sistema es rápido, automático y fácil de usar.</p>
     </div>
-</div>
-
-<script>
-    // ⚠️ IMPORTANTE: Reemplaza esta URL con la URL de tu Apps Script después de desplegarlo
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4Saic1bAtxzTNPazTmzit-lv-Py73pEqc_UctLTcPR6VjW2r2v3_XZAE8s572jpI/exec';
     
-    const nombreSelect = document.getElementById('nombreSelect');
-    const horasLabel = document.getElementById('horasLabel');
-    const horasTrabajadasSelect = document.getElementById('horasTrabajadasSelect');
-    const resultadoDiv = document.getElementById('resultado');
-    const loadingMessage = document.getElementById('loadingMessage');
-    const timerDisplay = document.getElementById('timerDisplay');
-    const segundosRestantesSpan = document.getElementById('segundosRestantes');
+    <hr>
     
-    const LAURA_NAME = 'Laura Daniela Arévalo Pantoja'; 
-
-    let timer;
-    const TIEMPO_LIMITE = 60;
-    let segundosRestantes = TIEMPO_LIMITE;
-
-    function cerrarVentana() {
-        clearTimeout(timer);
-        if (window.opener) {
-            window.close();
-        } else {
-            document.getElementById('btnEntrada').style.display = 'none';
-            document.getElementById('btnSalida').style.display = 'none';
-            document.getElementById('nombreSelect').style.display = 'none';
-            horasLabel.style.display = 'none';
-            horasTrabajadasSelect.style.display = 'none';
-            document.querySelector('.subtitulo').textContent = '¡Registro Completo!';
-            timerDisplay.innerHTML = '<p style="color:#28a745;">Puedes cerrar esta pestaña.</p>';
-        }
-    }
-
-    function iniciarTemporizador() {
-        segundosRestantesSpan.textContent = segundosRestantes;
+    <div class="section">
+        <h2 class="section-title">👥 FUNCIONAMIENTO PARA EMPLEADOS</h2>
         
-        if (segundosRestantes <= 0) {
-            mostrarMensaje('⚠️ Tiempo de inactividad agotado. Cerrando...', 'alerta');
-            setTimeout(cerrarVentana, 1000);
-            return;
-        }
-
-        segundosRestantes--;
-        timer = setTimeout(iniciarTemporizador, 1000);
-    }
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div style="flex: 1;">
+                    <h4>Escanear el código QR</h4>
+                </div>
+            </div>
+            <p>Al llegar a la institución, escanea el código QR ubicado en la entrada con tu teléfono móvil. Esto te dirigirá automáticamente a la página de registro.</p>
+            <p><strong>Ubicación:</strong> El código QR está colocado en la entrada principal de la institución.</p>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div style="flex: 1;">
+                    <h4>Seleccionar tu nombre</h4>
+                </div>
+            </div>
+            <p>En la página que se abre, verás un menú desplegable con el texto "-- ¿Quién eres? --".</p>
+            <p><strong>Instrucciones:</strong></p>
+            <ul>
+                <li>Haz clic en este menú desplegable</li>
+                <li>Busca tu nombre en la lista</li>
+                <li>Selecciona tu nombre</li>
+            </ul>
+            <div class="button-example">
+                "Selecciona tu Nombre para Registrar"
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div style="flex: 1;">
+                    <h4>Registrar ENTRADA o SALIDA</h4>
+                </div>
+            </div>
+            <p>Una vez seleccionado tu nombre, verás dos botones de colores:</p>
+            <div class="buttons-container">
+                <div class="btn-demo btn-entrada">🟢 Registrar ENTRADA</div>
+                <div class="btn-demo btn-salida">🔴 Registrar SALIDA</div>
+            </div>
+            <p><strong>🟢 Botón Verde - "Registrar ENTRADA"</strong></p>
+            <ul>
+                <li>Usa este botón cuando llegues a la institución</li>
+                <li>Presiona al iniciar tu jornada laboral</li>
+            </ul>
+            <p style="margin-top: 10px;"><strong>🔴 Botón Rojo - "Registrar SALIDA"</strong></p>
+            <ul>
+                <li>Usa este botón cuando te retires de la institución</li>
+                <li>Presiona al finalizar tu jornada laboral</li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div style="flex: 1;">
+                    <h4>Confirmación del registro</h4>
+                </div>
+            </div>
+            <p>Después de hacer clic en el botón correspondiente, aparecerá un mensaje de confirmación en pantalla:</p>
+            <div class="alert-box">
+                <strong>¡Registro Completo!</strong>
+                <p>⚠️ ENTRADA registrada a las 18:18:22.</p>
+            </div>
+            <div class="note">
+                <strong>NOTA IMPORTANTE:</strong> Si llegas a tiempo, solo verás la confirmación con la hora de registro. Si llegas tarde, aparecerá el mensaje adicional: <strong>"¡Llegaste Tarde!"</strong> Este aviso solo aparece cuando registras tu entrada después del horario establecido.
+            </div>
+            <p>Debajo del mensaje verás en color verde: <em>"Puedes cerrar esta pestaña."</em></p>
+        </div>
+        
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <div style="flex: 1;">
+                    <h4>⏱️ Cierre automático de la página</h4>
+                </div>
+            </div>
+            <p><strong>La página se cerrará automáticamente después de 1 minuto (60 segundos).</strong></p>
+            <p>En la parte inferior de la pantalla verás un contador que indica el tiempo restante:</p>
+            <div class="button-example">
+                "Esta página se cerrará en 58 segundos."
+            </div>
+            <p><strong>¿Por qué se cierra automáticamente?</strong> Por seguridad y para evitar que alguien más use tu sesión abierta.</p>
+        </div>
+    </div>
     
-    window.onload = iniciarTemporizador;
-
-    nombreSelect.addEventListener('change', function() {
-        clearTimeout(timer);
-        segundosRestantes = TIEMPO_LIMITE;
-        iniciarTemporizador();
-
-        if (nombreSelect.value === LAURA_NAME) {
-            horasLabel.style.display = 'block';
-            horasTrabajadasSelect.style.display = 'block';
-        } else {
-            horasLabel.style.display = 'none';
-            horasTrabajadasSelect.style.display = 'none';
-        }
-        resultadoDiv.style.display = 'none';
-    });
-
-    async function registrar(tipo) {
-        const nombre = nombreSelect.value;
-        const horasTrabajadas = (nombre === LAURA_NAME && tipo === 'Salida') ? horasTrabajadasSelect.value : '';
-
-        if (!nombre) {
-            mostrarMensaje('❌ Por favor, selecciona tu nombre.', 'error');
-            return;
-        }
-
-        if (tipo === 'Salida' && nombre === LAURA_NAME && !horasTrabajadasSelect.value) {
-            mostrarMensaje('❌ Por favor, selecciona las horas trabajadas.', 'error');
-            return;
-        }
+    <hr>
+    
+    <div class="special-section">
+        <h3>👩‍🏫 FUNCIONAMIENTO ESPECIAL - PROFESORA LAURA ARÉVALO</h3>
         
-        loadingMessage.style.display = 'block';
-        resultadoDiv.style.display = 'none';
+        <p>Para la profesora <strong>Laura Daniela Arévalo Pantoja</strong>, el sistema funciona de manera especial:</p>
         
-        try {
-            const response = await fetch(APPS_SCRIPT_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    nombre: nombre,
-                    tipo: tipo,
-                    horasTrabajadas: horasTrabajadas
-                })
-            });
-
-            const data = await response.json();
+        <div style="margin-top: 20px;">
+            <h4 style="color: #7c3aed; margin-bottom: 10px;">Registro de ENTRADA (Normal)</h4>
+            <p>El proceso de entrada es igual que para los demás empleados:</p>
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li>Escanear el código QR</li>
+                <li>Seleccionar el nombre: "Laura Daniela Arévalo Pantoja"</li>
+                <li>Presionar el botón verde "Registrar ENTRADA"</li>
+                <li>Ver la confirmación</li>
+            </ol>
+        </div>
+        
+        <div style="margin-top: 25px;">
+            <h4 style="color: #7c3aed; margin-bottom: 10px;">Registro de SALIDA (Especial) ⭐</h4>
+            <p>Al momento de registrar la SALIDA, la profesora Laura verá una pantalla diferente con un campo adicional:</p>
             
-            if (data.success) {
-                manejarRespuesta(data.mensaje);
-            } else {
-                manejarError(new Error(data.mensaje));
-            }
+            <div class="special-box">
+                <strong>Elementos en pantalla:</strong>
+                <p>1. Nombre seleccionado: "Laura Daniela Arévalo Pantoja"</p>
+                <p>2. Texto: <strong>"Horas Trabajadas (Salida)"</strong></p>
+                <p>3. Menú desplegable: <strong>"-- Selecciona Horas --"</strong></p>
+            </div>
             
-        } catch (error) {
-            manejarError(error);
-        }
-    }
-
-    function manejarRespuesta(mensaje) {
-        loadingMessage.style.display = 'none';
-        mostrarMensaje(mensaje, (mensaje.startsWith('✅') ? 'exito' : (mensaje.startsWith('⚠️') ? 'alerta' : 'error')));
+            <div class="special-box">
+                <strong>Instrucciones para la profesora Laura:</strong>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li>Seleccionar del menú desplegable la cantidad de horas que trabajó durante su jornada</li>
+                    <li>Una vez seleccionadas las horas, hacer clic en el botón rojo "Registrar SALIDA"</li>
+                    <li>El sistema guardará tanto el registro de salida como las horas trabajadas</li>
+                </ol>
+                
+                <p style="margin-top: 15px;"><strong>Ejemplo:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Si trabajó 4 horas, selecciona "4 horas" del menú</li>
+                    <li>Si trabajó 6 horas, selecciona "6 horas" del menú</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <hr>
+    
+    <div class="tips-box">
+        <h3>⚠️ RECORDATORIOS IMPORTANTES</h3>
+        <ul>
+            <li>Asegúrate de seleccionar tu nombre correctamente antes de registrar entrada o salida.</li>
+            <li>No olvides registrar tanto tu ENTRADA como tu SALIDA cada día que asistas.</li>
+            <li>La página se cierra automáticamente después de 1 minuto por seguridad. No te preocupes, tu registro ya quedó guardado.</li>
+            <li>Si llegas tarde, recibirás una notificación en el sistema. Es solo informativo.</li>
+            <li><strong>Solo para la profesora Laura:</strong> No olvides seleccionar las horas trabajadas al momento de registrar tu salida.</li>
+            <li>Mantén tu teléfono con batería suficiente para poder escanear el código QR.</li>
+            <li>El código QR siempre está en el mismo lugar en la entrada de la institución.</li>
+        </ul>
+    </div>
+    
+    <hr>
+    
+    <div class="section">
+        <h2 class="section-title">🔧 SOLUCIÓN DE PROBLEMAS COMUNES</h2>
         
-        if (mensaje.startsWith('✅') || mensaje.startsWith('⚠️')) {
-            clearTimeout(timer);
-            segundosRestantesSpan.textContent = 'Cerrando...';
-            setTimeout(cerrarVentana, 3000); 
-        } else {
-            clearTimeout(timer);
-            segundosRestantes = TIEMPO_LIMITE; 
-            iniciarTemporizador();
-        }
-    }
-
-    function manejarError(error) {
-        loadingMessage.style.display = 'none';
-        mostrarMensaje('❌ ERROR CRÍTICO DEL SERVIDOR: No se pudo completar la operación. Mensaje: ' + error.message, 'error');
+        <div class="problem-section">
+            <h4>Problema: No puedo escanear el código QR</h4>
+            <ul>
+                <li>Verifica que tu cámara funcione correctamente</li>
+                <li>Asegúrate de que haya buena iluminación</li>
+                <li>Limpia la cámara de tu teléfono</li>
+            </ul>
+        </div>
         
-        clearTimeout(timer);
-        segundosRestantes = TIEMPO_LIMITE; 
-        iniciarTemporizador();
-    }
-
-    function mostrarMensaje(texto, tipo) {
-        resultadoDiv.className = 'mensaje ' + tipo;
-        resultadoDiv.textContent = texto;
-        resultadoDiv.style.display = 'block';
-    }
-</script>
-
+        <div class="problem-section">
+            <h4>Problema: No aparece mi nombre en la lista</h4>
+            <ul>
+                <li>Contacta al administrador del sistema</li>
+                <li>Verifica que estés usando el código QR correcto</li>
+            </ul>
+        </div>
+        
+        <div class="problem-section">
+            <h4>Problema: La página se cerró antes de que pudiera registrar</h4>
+            <ul>
+                <li>No te preocupes, simplemente escanea el código QR nuevamente</li>
+                <li>El proceso completo toma menos de 30 segundos</li>
+            </ul>
+        </div>
+    </div>
+    
+    <hr>
+    
+    <div class="support-box">
+        <h3>📞 SOPORTE TÉCNICO</h3>
+        <p>Si tienes problemas con el sistema de registro o necesitas ayuda, contacta al administrador del sistema.</p>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Sistema de Registro de Asistencia</strong></p>
+        <p><strong>Aldea de Sueños</strong></p>
+        <p><em>Versión 1.0 - 2025</em></p>
+    </div>
 </body>
 </html>
